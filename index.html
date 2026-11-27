@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Tartîl - Namaz Kıraat Rehberi</title>
+  <meta name="theme-color" content="#071a14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tartîl">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container" id="appContainer">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-logo">
+        <div class="logo-icon">📖</div>
+        <div>
+          <div class="brand-title">TARTİL</div>
+          <div class="brand-subtitle">Namaz Kıraat Rehberi</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button id="btnThemeToggle" class="theme-toggle-btn" title="Koyu/Aydınlık Tema">🌙</button>
+        <div class="header-badge">
+          <span class="dot"></span>
+          <span id="memorizedBadgeCount">14 Ezber</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Notice -->
+    <div id="toast" class="toast">Süreç güncellendi</div>
+
+    <!-- Main Content -->
+    <main class="app-content">
+
+      <!-- TAB 1: KIRAAT REHBERİ (HOME) -->
+      <section id="tab-rehber" class="tab-page active">
+        
+        <!-- Vakit & Namaz Türü Seçici -->
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="card-title"><span>🕌</span> Namaz Vakti Seçin</h2>
+          </div>
+          
+          <!-- Vakit Çipleri -->
+          <div class="prayer-group-chips" id="prayerGroupChips"></div>
+
+          <!-- Alt Namaz Çipleri -->
+          <div class="prayer-sub-chips" id="prayerSubChips"></div>
+        </div>
+
+        <!-- Tercih / Uzunluk Filtresi -->
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="card-title"><span>⏱️</span> Kıraat Uzunluğu</h2>
+          </div>
+          <div class="length-chips">
+            <button class="length-chip active" data-length="kisa">Kısa Pasajlar</button>
+            <button class="length-chip" data-length="orta">Orta Pasajlar</button>
+            <button class="length-chip" data-length="uzun">Uzun Pasajlar</button>
+          </div>
+        </div>
+
+        <!-- Kıraat Önerisi Alanı -->
+        <div class="recommendation-container" id="recommendationContainer">
+          <!-- Dinamik olarak doldurulur -->
+        </div>
+
+        <!-- Renk Teması Kartı (Ayarlar Dışında Hızlı Erişim) -->
+        <div class="glass-card">
+          <div class="card-header">
+            <h3 class="card-title"><span>✨</span> Vurgu Rengi Teması</h3>
+          </div>
+          <p class="setting-desc">Uygulamanın renk temasını kişiselleştirin:</p>
+          <div class="color-palette" id="colorPalette">
+            <button class="color-dot active" data-color="#d4af37" style="background-color: #d4af37;" title="Altın"></button>
+            <button class="color-dot" data-color="#10b981" style="background-color: #10b981;" title="Zümrüt Yeşil"></button>
+            <button class="color-dot" data-color="#3b82f6" style="background-color: #3b82f6;" title="Safir Mavi"></button>
+            <button class="color-dot" data-color="#8b5cf6" style="background-color: #8b5cf6;" title="Asil Mor"></button>
+            <button class="color-dot" data-color="#ef4444" style="background-color: #ef4444;" title="Lale Kırmızısı"></button>
+            <button class="color-dot" data-color="#ec4899" style="background-color: #ec4899;" title="Gül Pembe"></button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 2: EZBERDEKİ SURELER (EZBER) -->
+      <section id="tab-ezber" class="tab-page">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="card-title"><span>📚</span> Ezber Listem</h2>
+            <span class="badge-pill" id="ezberListCount">14 / 114</span>
+          </div>
+          <p class="section-desc">Ezberinizde olan sureleri işaretleyin. Kıraat önerileri sadece bu listeden seçilir.</p>
+
+          <div class="search-box">
+            <input type="text" id="surahSearchInput" placeholder="Sure adı veya numarası ara..." autocomplete="off">
+          </div>
+
+          <div class="filter-bar">
+            <button class="filter-chip active" data-ezber-filter="all">Tüm Sureler (114)</button>
+            <button class="filter-chip" data-ezber-filter="memorized">İşaretliler</button>
+            <button class="filter-chip" data-ezber-filter="unmemorized">İşaretlenmeyenler</button>
+          </div>
+        </div>
+
+        <div class="surah-list" id="surahList">
+          <!-- Dynamic List -->
+        </div>
+      </section>
+
+      <!-- TAB 3: TAZELEME / İSTATİSTİK (STATS) -->
+      <section id="tab-stats" class="tab-page">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="card-title"><span>🔄</span> Tazeleme Takibi</h2>
+          </div>
+          <p class="section-desc">En uzun süredir okumadığınız ve tazelemeniz gereken ezberleriniz:</p>
+        </div>
+
+        <div class="glass-card">
+          <h3 class="card-title" style="font-size: 0.9rem; margin-bottom: 10px;">⏳ En Az Okunan Ezberler</h3>
+          <div id="leastReadSurahs" class="stat-list">
+            <!-- Dynamic stats -->
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3 class="card-title" style="font-size: 0.9rem; margin-bottom: 10px;">📜 Kıraat Geçmişi</h3>
+          <div id="prayerHistoryList" class="history-list">
+            <!-- Dynamic history -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AYARLAR (SETTINGS) -->
+      <section id="tab-settings" class="tab-page">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="card-title"><span>⚙️</span> Görünüm & Okuma Ayarları</h2>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">Tema Tercihi</label>
+            <div class="setting-control-row">
+              <button id="btnThemeDark" class="setting-btn">🌙 Koyu Tema</button>
+              <button id="btnThemeLight" class="setting-btn">☀️ Aydınlık Tema</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">Arapça Yazı Boyutu</label>
+            <select id="selectArabicSize" class="setting-select">
+              <option value="1.4rem">Küçük (1.4rem)</option>
+              <option value="1.7rem" selected>Normal (1.7rem)</option>
+              <option value="2.1rem">Büyük (2.1rem)</option>
+              <option value="2.5rem">Çok Büyük (2.5rem)</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">Arapça Font Tipi</label>
+            <select id="selectArabicFont" class="setting-select">
+              <option value="'Scheherazade New', serif" selected>Scheherazade New (Medine Hattı)</option>
+              <option value="'Amiri', serif">Amiri (Klasik Hat)</option>
+              <option value="serif">Sistem Hattı</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">Meal Metin Boyutu</label>
+            <select id="selectTextSize" class="setting-select">
+              <option value="0.8rem">Küçük (0.8rem)</option>
+              <option value="0.88rem" selected>Normal (0.88rem)</option>
+              <option value="1.0rem">Büyük (1.0rem)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="tab-rehber">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">Kıraat Rehberi</span>
+      </button>
+      <button class="nav-item" data-tab="tab-ezber">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">Ezberlerim</span>
+      </button>
+      <button class="nav-item" data-tab="tab-stats">
+        <span class="nav-icon">🔄</span>
+        <span class="nav-label">Tazeleme</span>
+      </button>
+      <button class="nav-item" data-tab="tab-settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Ayarlar</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Prayer Reading Detail Modal -->
+  <div id="prayerModal" class="modal-backdrop">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalSurahTitle">Kıraat Metni</div>
+          <div class="modal-subtitle" id="modalSurahSubtitle">Ayet & Pasaj Detayı</div>
+        </div>
+        <button id="btnModalClose" class="modal-close-btn">&times;</button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- Dynamic Content -->
+      </div>
+    </div>
+  </div>
+
+  <script src="surahData.js"></script>
+  <script src="ashirData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
